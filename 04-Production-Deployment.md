@@ -31,17 +31,17 @@ Ready to take rust-rule-engine to production? This guide covers everything you n
 │ │ Request Handler                        │  │
 │ └────────────┬─────────────────────────┬─┘  │
 │              │                         │    │
-│    ┌─────────▼───────┐     ┌──────────▼──┐ │
-│    │ Rule Engine     │     │ Cache       │ │
-│    │ (RETE-UL)       │     │ (Redis)     │ │
-│    └──────────┬──────┘     └─────────────┘ │
+│    ┌─────────▼───────┐     ┌──────────▼──┐  │
+│    │ Rule Engine     │     │ Cache       │  │
+│    │ (RETE-UL)       │     │ (Redis)     │  │
+│    └──────────┬──────┘     └─────────────┘  │
 │              │                              │
-│    ┌─────────▼──────────────────────────┐  │
-│    │ Database (Postgres/MySQL)          │  │
-│    │ - Rules storage                    │  │
-│    │ - Audit logs                       │  │
-│    │ - Results history                  │  │
-│    └────────────────────────────────────┘  │
+│    ┌─────────▼──────────────────────────┐   │
+│    │ Database (Postgres/MySQL)          │   │
+│    │ - Rules storage                    │   │
+│    │ - Audit logs                       │   │
+│    │ - Results history                  │   │
+│    └────────────────────────────────────┘   │
 └─────────────────────────────────────────────┘
 ```
 
@@ -647,10 +647,10 @@ pub async fn detailed_health() -> Result<HttpResponse> {
        └─────┬───────┴─────┬───────┘
              │             │
         ┌────▼─────────────▼────┐
-        │  Shared Cache (Redis)  │
+        │  Shared Cache (Redis) │
         └────┬─────────────┬────┘
              │             │
-        ┌────▼─────────────▼────┐
+        ┌────▼─────────────▼─────┐
         │  Shared DB (Postgres)  │
         └────────────────────────┘
 ```
@@ -693,8 +693,3 @@ pub async fn detailed_health() -> Result<HttpResponse> {
 - Optimize rule patterns
 - Consider caching
 
-## Next Steps
-
-- [Performance Tuning](Performance-Tuning)
-- [Monitoring & Alerts](Monitoring)
-- [Scaling Guide](Scaling)

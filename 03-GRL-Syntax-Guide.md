@@ -641,8 +641,478 @@ rule "Rule1" salience 100 { ... }
 rule "Rule2" salience 50 { ... }
 ```
 
+# Query Syntax: Backward Chaining Queries
+
+> **Feature:** `backward-chaining`  
+> **Version:** 0.20.0+
+
+## What is Backward Chaining?
+
+Backward chaining works **backwards** from a goal to find facts that prove it:
+
+```
+Goal: IsVIP == true
+← Find rules that prove IsVIP = true
+← Find conditions those rules need
+← Find facts satisfying conditions
+→ Success: Goal is provable
+```
+
+**When to use:**
+- Medical diagnosis (start with symptom, find disease)
+- Investigation (start with goal, find evidence)
+- Troubleshooting (start with problem, find root cause)
+- Decision making (start with decision, find justification)
+
+## Basic Query Syntax
+
+### Simplest Query
+```grl
+query "IsUserVIP" {
+    goal: User.IsVIP == true
+}
+```
+
+### Query with Success/Failure Actions
+```grl
+query "ApprovalCheck" {
+    goal: Application.Approved == true
+    
+    on-success: {
+        LogMessage("Application approved");
+        Application.Status = "Approved";
+    }
+    
+    on-failure: {
+        LogMessage("Application rejected");
+        Application.Status = "Rejected";
+    }
+}
+```
+
+### Complete Query with All Options
+```grl
+query "CompleteExample" {
+    goal: Customer.IsVIP == true
+    strategy: breadth-first
+    max-depth: 15
+    max-solutions: 5
+    enable-memoization: true
+    
+    on-success: {
+        Customer.DiscountRate = 0.2;
+        LogMessage("VIP status confirmed");
+    }
+    
+    on-failure: {
+        LogMessage("Not a VIP customer");
+    }
+    
+    on-missing: {
+        LogMessage("Missing customer data");
+        Request.AdditionalInfo = ["PurchaseHistory"];
+    }
+}
+```
+
+## Query Attributes
+
+### `goal` ⭐ (Required)
+The target pattern to prove.
+
+```grl
+// Simple equality
+goal: User.IsVIP == true
+
+// Comparison
+goal: Order.Total > 1000
+goal: Score >= 700
+
+// Complex expressions
+goal: User.IsVIP == true && User.LoyaltyYears > 5
+goal: Order.Total > 500 || Order.ItemCount > 20
+```
+
+### `strategy` (Optional - Default: `depth-first`)
+
+**Depth-First:** Explore one path completely first
+```grl
+query "QuickSearch" {
+    goal: Customer.Eligible == true
+    strategy: depth-first  // Fast for simple goals
+}
+```
+
+**Breadth-First:** Explore all possibilities at each level
+```grl
+query "FindAll" {
+    goal: Customer.Eligible == true
+    strategy: breadth-first  // Best for multiple solutions
+}
+```
+
+**Iterative:** Balanced approach
+```grl
+query "Balanced" {
+    goal: Customer.Eligible == true
+    strategy: iterative  // Good default for production
+}
+```
+
+### `max-depth` (Optional - Default: 10)
+Maximum recursion depth to prevent infinite loops.
+
+```grl
+// Simple queries
+query "Simple" {
+    goal: Result == true
+    max-depth: 5
+}
+
+// Complex chains
+query "Complex" {
+    goal: Diagnosis.Final == true
+    max-depth: 20
+}
+```
+
+### `max-solutions` (Optional - Default: 1)
+Stop after finding N solutions.
+
+```grl
+// Find first only
+query "FirstMatch" {
+    goal: Product.InStock == true
+    max-solutions: 1
+}
+
+// Find up to 10
+query "FindMany" {
+    goal: Customer.Eligible == true
+    max-solutions: 10
+}
+```
+
+### `enable-memoization` (Optional - Default: true)
+Cache proven goals to avoid re-computation.
+
+```grl
+// With caching (faster)
+query "Cached" {
+    goal: ExpensiveCheck == true
+    enable-memoization: true
+}
+
+// Without caching (for dynamic data)
+query "Live" {
+    goal: CurrentStatus == true
+    enable-memoization: false
+}
+```
+
+## Action Handlers
+
+### `on-success`
+Execute when goal is **provable**.
+
+```grl
+query "VIPCheck" {
+    goal: User.IsVIP == true
+    
+    on-success: {
+        User.DiscountRate = 0.2;
+        User.FreeShipping = true;
+        SendWelcomeEmail();
+    }
+}
+```
+
+### `on-failure`
+Execute when goal is **not provable**.
+
+```grl
+query "CreditCheck" {
+    goal: Applicant.CreditScore > 700
+    
+    on-failure: {
+        Application.Status = "Rejected";
+        Application.Reason = "Low credit score";
+        SendRejectionNotice();
+    }
+}
+```
+
+### `on-missing`
+Handle when required facts are **missing**.
+
+```grl
+query "DataValidation" {
+    goal: Document.Verified == true
+    
+    on-missing: {
+        Request.RequiredFields = ["Document.ID", "Document.Date"];
+        SendUploadRequest();
+    }
+}
+```
+
+## Real-World Examples
+
+### Example 1: Medical Diagnosis
+
+```grl
+rule "HasViralSymptoms" {
+    when
+        Patient.HasFever == true &&
+        Patient.HasCough == true
+    then
+        Patient.ViralSymptoms = true;
+}
+
+rule "DiagnoseFlu" {
+    when
+        Patient.Temperature > 38.5 &&
+        Patient.ViralSymptoms == true
+    then
+        Diagnosis.Disease = "Influenza";
+}
+
+query "DiagnoseFlu" {
+    goal: Diagnosis.Disease == "Influenza"
+    strategy: depth-first
+    max-depth: 10
+    
+    on-success: {
+        Treatment.Recommended = "Rest and antiviral";
+        Patient.MonitoringRequired = true;
+    }
+    
+    on-failure: {
+        Testing.Required = ["BloodTest", "CXRay"];
+    }
+}
+```
+
+### Example 2: Loan Approval
+
+```grl
+rule "CalculateDebtRatio" {
+    when
+        Applicant.MonthlyIncome > 0
+    then
+        Applicant.DebtRatio = 
+            Applicant.MonthlyDebt / Applicant.MonthlyIncome;
+}
+
+rule "QualifiesPremium" {
+    when
+        Applicant.CreditScore > 750 &&
+        Applicant.DebtRatio < 0.25
+    then
+        Applicant.PremiumEligible = true;
+}
+
+rule "QualifiesStandard" {
+    when
+        Applicant.CreditScore > 600 &&
+        Applicant.DebtRatio < 0.4
+    then
+        Applicant.StandardEligible = true;
+}
+
+query "ApproveLoan" {
+    goal: (Applicant.PremiumEligible == true || 
+            Applicant.StandardEligible == true)
+    strategy: breadth-first
+    max-depth: 8
+    
+    on-success: {
+        Application.Status = "Approved";
+        Application.Tier = "Premium";
+        Application.InterestRate = 0.045;
+    }
+    
+    on-failure: {
+        Application.Status = "Rejected";
+        SuggestImprovements();
+    }
+}
+```
+
+### Example 3: E-Commerce VIP Status
+
+```grl
+rule "IsFrequentBuyer" {
+    when
+        Customer.PurchaseCount >= 20 &&
+        Customer.LastPurchaseMonths <= 3
+    then
+        Customer.FrequentBuyer = true;
+}
+
+rule "IsHighSpender" {
+    when
+        Customer.TotalSpent > 5000
+    then
+        Customer.HighSpender = true;
+}
+
+rule "IsVIP" {
+    when
+        Customer.MemberMonths > 24 &&
+        (Customer.FrequentBuyer == true ||
+         Customer.HighSpender == true)
+    then
+        Customer.IsVIP = true;
+}
+
+query "CheckVIPEligibility" {
+    goal: Customer.IsVIP == true
+    strategy: breadth-first
+    max-depth: 5
+    
+    on-success: {
+        Customer.DiscountRate = 0.2;
+        Customer.PrioritySupport = true;
+        SendVIPWelcomeEmail();
+    }
+    
+    on-failure: {
+        Recommendation.NeededAmount = 5000 - Customer.TotalSpent;
+        LogMessage("Customer not VIP eligible yet");
+    }
+}
+```
+
+## Performance Tips
+
+### 1. Enable Memoization
+```grl
+query "Optimized" {
+    goal: Result == true
+    enable-memoization: true  // Cache results
+}
+```
+**Improvement:** 10-100x faster for repeated queries
+
+### 2. Set Appropriate Depth
+```grl
+// Too deep - slower
+query "Deep" {
+    goal: Result == true
+    max-depth: 100
+}
+
+// Optimized
+query "Fast" {
+    goal: Result == true
+    max-depth: 10
+}
+```
+
+### 3. Choose Right Strategy
+```grl
+// Simple goals - fast
+query "Quick" {
+    goal: Simple.Check == true
+    strategy: depth-first
+}
+
+// Multiple solutions - complete
+query "Complete" {
+    goal: AllMatches == true
+    strategy: breadth-first
+}
+```
+
+## Best Practices
+
+### ✅ DO: Use Descriptive Names
+```grl
+query "CheckCustomerVIPStatus" { ... }
+query "DiagnoseFlu" { ... }
+query "ValidateLoanApplication" { ... }
+```
+
+### ✅ DO: Set Reasonable Depth
+```grl
+query "Safe" {
+    goal: Result == true
+    max-depth: 10  // Explicit limit
+}
+```
+
+### ✅ DO: Provide Meaningful Actions
+```grl
+query "ValidateOrder" {
+    goal: Order.Valid == true
+    
+    on-success: {
+        Order.Status = "Validated";
+        Notification.SendConfirmation();
+    }
+    
+    on-failure: {
+        Order.Status = "Invalid";
+        Error.Details = ValidationErrors.Get();
+    }
+}
+```
+
+### ❌ DON'T: Skip Depth Limit
+```grl
+query "Risky" {
+    goal: Result == true
+    // No max-depth - risk of infinite loop!
+}
+```
+
+## Troubleshooting
+
+### Query Always Returns False
+**Solution:** Verify goal pattern matches rule conclusions
+```grl
+query "Debug" {
+    goal: Result == true
+    on-failure: {
+        Debug.PrintAllFacts();
+        Debug.PrintAllRules();
+    }
+}
+```
+
+### Query Very Slow
+**Solution:** Optimize strategy and depth
+```grl
+query "Fast" {
+    goal: Result == true
+    strategy: depth-first
+    enable-memoization: true
+    max-depth: 8
+    max-solutions: 1
+}
+```
+
+### Stack Overflow
+**Solution:** Reduce depth or detect circular dependencies
+```grl
+query "Safe" {
+    goal: Result == true
+    max-depth: 5  // Lower limit
+    enable-memoization: true  // Prevent re-exploration
+}
+```
+
+---
+
 ## Next Steps
 
-- [Getting Started](Getting-Started)
-- [Engine Comparison](Engine-Comparison)
-- [Advanced Patterns](Advanced-Patterns)
+- [Getting Started](01-Getting-Started)
+- [Engine Comparison](02-Engine-Comparison)
+- [Advanced Patterns](05-Advanced-Patterns)
+
+---
+
+**Version:** 1.0.4  
+**Last Updated:** November 26, 2025  
+**Status:** Production Ready ✅

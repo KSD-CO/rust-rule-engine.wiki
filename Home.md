@@ -7,19 +7,19 @@ Welcome to the Rust Rule Engine documentation wiki! This is your complete guide 
 ### For Beginners
 Start here to get up and running quickly:
 
-1. **[Getting Started](Getting-Started)** ⭐ START HERE
+1. **[Getting Started](01-Getting-Started)** ⭐ START HERE
    - 5-minute quick start
    - Installation guide
    - Your first rule
    - Common patterns
 
-2. **[Engine Comparison & Selection](Engine-Comparison)**
+2. **[Engine Comparison & Selection](02-Engine-Comparison)**
    - Choose your engine (Native, RETE-UL, Parallel)
    - Performance benchmarks
    - Decision matrix
    - When to use each
 
-3. **[GRL Syntax Guide](GRL-Syntax)**
+3. **[GRL Syntax Guide](03-GRL-Syntax-Guide)**
    - Complete rule language reference
    - Conditions (WHEN clause)
    - Actions (THEN clause)
@@ -28,14 +28,14 @@ Start here to get up and running quickly:
 ### For Practitioners
 Build sophisticated systems:
 
-4. **[Advanced Patterns & Techniques](Advanced-Patterns)**
+4. **[Advanced Patterns & Techniques](05-Advanced-Patterns)**
    - Multi-stage workflows
    - Finite state machines
    - Complex aggregations
    - Rule composition
    - 10 advanced patterns
 
-5. **[Production Deployment](Production-Deployment)**
+5. **[Production Deployment](04-Production-Deployment)**
    - Architecture setup
    - Database integration
    - Caching layer
@@ -47,7 +47,7 @@ Build sophisticated systems:
 ### For Troubleshooting
 Fix problems and optimize:
 
-6. **[Troubleshooting & FAQ](Troubleshooting-FAQ)**
+6. **[Troubleshooting & FAQ](06-Troubleshooting-FAQ)**
    - Common issues & solutions
    - Performance tips
    - Memory management
@@ -61,19 +61,19 @@ Fix problems and optimize:
 ### By Use Case
 
 **Building a Business Rules Engine?**
-→ [Getting Started](Getting-Started) → [GRL Syntax Guide](GRL-Syntax) → [Advanced Patterns](Advanced-Patterns)
+→ [Getting Started](01-Getting-Started) → [GRL Syntax Guide](03-GRL-Syntax-Guide) → [Advanced Patterns](05-Advanced-Patterns)
 
 **Need High Performance?**
-→ [Engine Comparison](Engine-Comparison) → [Performance Tuning](Performance-Tuning)
+→ [Engine Comparison](02-Engine-Comparison) → [Performance Tuning](Performance-Tuning)
 
 **Deploying to Production?**
-→ [Production Deployment](Production-Deployment) → [Monitoring](Monitoring)
+→ [Production Deployment](04-Production-Deployment) → [Monitoring](Monitoring)
 
 **Debugging Issues?**
-→ [Troubleshooting & FAQ](Troubleshooting-FAQ)
+→ [Troubleshooting & FAQ](06-Troubleshooting-FAQ)
 
 **Learning Advanced Topics?**
-→ [Advanced Patterns](Advanced-Patterns) → [Production Deployment](Production-Deployment)
+→ [Advanced Patterns](05-Advanced-Patterns) → [Production Deployment](04-Production-Deployment)
 
 ---
 
@@ -81,9 +81,9 @@ Fix problems and optimize:
 
 ### Path 1: Beginner (1-2 hours)
 Perfect for learning the basics:
-1. [Getting Started](Getting-Started) - 10 min
-2. [Engine Comparison](Engine-Comparison) - 15 min
-3. [GRL Syntax Guide](GRL-Syntax) - 45 min
+1. [Getting Started](01-Getting-Started) - 10 min
+2. [Engine Comparison](02-Engine-Comparison) - 15 min
+3. [GRL Syntax Guide](03-GRL-Syntax-Guide) - 45 min
 4. Run examples from repository
 
 **Result:** Can write simple rules and understand engines
@@ -91,8 +91,8 @@ Perfect for learning the basics:
 ### Path 2: Intermediate (4-6 hours)
 Build real applications:
 1. Complete Path 1
-2. [Advanced Patterns](Advanced-Patterns) - 45 min
-3. [Production Deployment](Production-Deployment) - 60 min
+2. [Advanced Patterns](05-Advanced-Patterns) - 45 min
+3. [Production Deployment](04-Production-Deployment) - 60 min
 4. Set up local development environment
 
 **Result:** Can build production-ready systems
@@ -179,19 +179,19 @@ rule "VIPDiscount" {
         order.discount = order.amount * 0.25;
 }
 ```
-[See more examples →](05-Advanced-Patterns.md)
+[See more examples →](05-Advanced-Patterns)
 
 ### Loan Approval
 Multi-stage workflow checking income, credit score, and risk.  
-[See detailed example →](05-Advanced-Patterns.md#Pattern%201%20Multi-Stage%20Workflows)
+[See detailed example →](05-Advanced-Patterns#Pattern%201%20Multi-Stage%20Workflows)
 
 ### Fraud Detection
 Real-time detection of suspicious transactions.  
-[See detailed example →](03-GRL-Syntax-Guide.md#Fraud%20Detection)
+[See detailed example →](03-GRL-Syntax-Guide#Fraud%20Detection)
 
 ### IoT Monitoring
 Alert on sensor readings exceeding thresholds.  
-[See detailed example →](03-GRL-Syntax-Guide.md#IoT%20Monitoring)
+[See detailed example →](03-GRL-Syntax-Guide#IoT%20Monitoring)
 
 ---
 
@@ -216,8 +216,7 @@ cargo add rust-rule-engine
 cargo run
 ```
 
-[Full setup guide →](Getting-Started#Installation)
-[Full setup guide →](01-Getting-Started.md#Installation)
+[Full setup guide →](01-Getting-Started#Installation)
 
 ---
 
@@ -255,7 +254,7 @@ cargo run
 
 ### Benchmarks & Comparisons
 - [Performance Benchmarks](Performance-Tuning)
-- [Engine Comparison Matrix](Engine-Comparison)
+- [Engine Comparison Matrix](02-Engine-Comparison)
 - [Real-World Performance Data](Performance-Tuning)
 
 ---
@@ -278,19 +277,19 @@ After studying this wiki, you'll be able to:
 ## 🏁 Getting Started Right Now
 
 ### Option 1: Quick Start (5 minutes)
-1. Read [Getting Started](Getting-Started)
+1. Read [Getting Started](01-Getting-Started)
 2. Run first example
 3. Modify and experiment
 
 ### Option 2: Deep Dive (2 hours)
-1. Read [Engine Comparison](Engine-Comparison)
-2. Study [GRL Syntax Guide](GRL-Syntax)
-3. Review [Advanced Patterns](Advanced-Patterns)
+1. Read [Engine Comparison](02-Engine-Comparison)
+2. Study [GRL Syntax Guide](03-GRL-Syntax-Guide)
+3. Review [Advanced Patterns](05-Advanced-Patterns)
 4. Run and modify examples
 
 ### Option 3: Production Ready (1 day)
 1. Complete Option 2
-2. Study [Production Deployment](Production-Deployment)
+2. Study [Production Deployment](04-Production-Deployment)
 3. Set up development environment
 4. Write and test your rules
 5. Deploy locally with Docker
@@ -317,12 +316,12 @@ Home (You are here)
 
 | Task | Reference |
 |------|-----------|
-| Write first rule | [Getting Started](Getting-Started) |
-| Choose engine | [Engine Comparison](Engine-Comparison) |
-| Learn GRL syntax | [GRL Syntax Guide](GRL-Syntax) |
-| Build workflows | [Advanced Patterns](Advanced-Patterns) |
-| Deploy to prod | [Production Deployment](Production-Deployment) |
-| Fix problems | [Troubleshooting & FAQ](Troubleshooting-FAQ) |
+| Write first rule | [Getting Started](01-Getting-Started) |
+| Choose engine | [Engine Comparison](02-Engine-Comparison) |
+| Learn GRL syntax | [GRL Syntax Guide](03-GRL-Syntax-Guide) |
+| Build workflows | [Advanced Patterns](05-Advanced-Patterns) |
+| Deploy to prod | [Production Deployment](04-Production-Deployment) |
+| Fix problems | [Troubleshooting & FAQ](06-Troubleshooting-FAQ) |
 
 ---
 
@@ -330,7 +329,7 @@ Home (You are here)
 
 Ready to get started?
 
-→ **[Go to Getting Started Guide](Getting-Started)** ⭐
+→ **[Go to Getting Started Guide](01-Getting-Started)** ⭐
 
 ---
 

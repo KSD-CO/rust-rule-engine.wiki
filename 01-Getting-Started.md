@@ -33,7 +33,7 @@ The library provides 3 engines for different needs:
 
 **Rule of thumb:**
 - `< 20 rules` → Native Engine
-- `20-100 rules` → RETE-UL Engine  
+- `50+ rules` → RETE-UL Engine  
 - `100+ rules` or batch processing → Parallel Engine
 
 ## Your First Rule - Native Engine
@@ -47,10 +47,14 @@ rule "ApplyGoldDiscount" salience 10 {
     when
         customer.tier == "gold" &&
         order.amount > 100
-    then
+    ## Next Steps
+
         order.discount = order.amount * 0.15;
         Log("Applied 15% gold discount");
 }
+
+
+    ## Troubleshooting
 
 rule "ApplySilverDiscount" salience 5 {
     when
@@ -219,10 +223,12 @@ rule "NotifyCustomer" salience 10 {
 
 ## Next Steps
 
-- **[Engine Comparison](Engine-Comparison)** - Detailed comparison of all engines
-- **[GRL Syntax Guide](GRL-Syntax)** - Complete rule language reference
+## Next Steps
+
+- **[Engine Comparison](02-Engine-Comparison)** - Detailed comparison of all engines
+- **[GRL Syntax Guide](03-GRL-Syntax-Guide)** - Complete rule language reference
 - **[Examples](https://github.com/KSD-CO/rust-rule-engine/tree/main/examples)** - 60+ working examples
-- **[API Reference](API-Reference)** - Full API documentation
+- **[API Reference](04-API-Reference)** - Full API documentation
 
 ## Troubleshooting
 
@@ -256,7 +262,7 @@ for (k, v) in &facts.data {
 
 ## Where to Go From Here
 
-- [Choose Your Engine](Engine-Comparison)
-- [Learn GRL Syntax](GRL-Syntax)
+- [Choose Your Engine](02-Engine-Comparison)
+- [Learn GRL Syntax](03-GRL-Syntax-Guide)
 - [Explore Examples](Examples)
-- [Production Setup](Production-Deployment)
+- [Production Setup](04-Production-Deployment)

@@ -517,10 +517,4 @@ When rules don't work:
 | GRL not parsing | Check syntax |
 | Custom functions needed | Register in Rust code |
 
----
 
-## Next Steps
-
-- [Production Deployment](Production-Deployment)
-- [Advanced Patterns](Advanced-Patterns)
-- [Performance Tuning](Performance-Tuning)

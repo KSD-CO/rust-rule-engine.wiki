@@ -550,8 +550,3 @@ fn test_discount_calculation() {
 | Complex conditions | Break into multiple rules |
 | Memory leaks | Use TTLs, clean up facts |
 
-## Next Steps
-
-- [Production Deployment](Production-Deployment)
-- [Performance Tuning](Performance-Tuning)
-- [Monitoring & Debugging](Monitoring)

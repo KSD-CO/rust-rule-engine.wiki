@@ -296,7 +296,7 @@ debug_engine.execute(&debug_facts)?;
 
 ## Next Steps
 
-- [Quick Start Guide](Getting-Started)
-- [GRL Syntax Guide](GRL-Syntax)
-- [Production Deployment](Production-Deployment)
-- [Performance Tuning](Performance-Tuning)
+- [Quick Start Guide](01-Getting-Started)
+- [GRL Syntax Guide](03-GRL-Syntax-Guide)
+- [Production Deployment](04-Production-Deployment)
+
