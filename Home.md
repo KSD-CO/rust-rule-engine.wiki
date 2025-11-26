@@ -179,19 +179,19 @@ rule "VIPDiscount" {
         order.discount = order.amount * 0.25;
 }
 ```
-[See more examples →](Advanced-Patterns)
+[See more examples →](05-Advanced-Patterns.md)
 
 ### Loan Approval
 Multi-stage workflow checking income, credit score, and risk.  
-[See detailed example →](Advanced-Patterns#Pattern%201%20Multi-Stage%20Workflows)
+[See detailed example →](05-Advanced-Patterns.md#Pattern%201%20Multi-Stage%20Workflows)
 
 ### Fraud Detection
 Real-time detection of suspicious transactions.  
-[See detailed example →](GRL-Syntax#Fraud%20Detection)
+[See detailed example →](03-GRL-Syntax-Guide.md#Fraud%20Detection)
 
 ### IoT Monitoring
 Alert on sensor readings exceeding thresholds.  
-[See detailed example →](GRL-Syntax#IoT%20Monitoring)
+[See detailed example →](03-GRL-Syntax-Guide.md#IoT%20Monitoring)
 
 ---
 
@@ -217,6 +217,7 @@ cargo run
 ```
 
 [Full setup guide →](Getting-Started#Installation)
+[Full setup guide →](01-Getting-Started.md#Installation)
 
 ---
 
