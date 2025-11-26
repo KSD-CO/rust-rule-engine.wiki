@@ -2,7 +2,7 @@
 
 **Rust Rule Engine** · Documentation Wiki
 
-**Copyright:** © 2025 KSD-CO
+**Copyright:** © 2025 Ton That Vu
 
 **Version:** 1.0.4
 
