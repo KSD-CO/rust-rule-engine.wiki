@@ -1067,6 +1067,164 @@ query "Risky" {
 }
 ```
 
+## Disjunction (OR Patterns)
+
+> **Feature:** `backward-chaining`
+> **Version:** 1.10.0+
+
+Backward chaining supports **disjunction** - multiple alternative paths to prove a goal using OR logic.
+
+### Implicit OR through Multiple Rules
+
+When multiple rules can prove the same conclusion, the engine automatically tries all paths:
+
+```grl
+// Three ways to prove eligibility (implicit OR)
+rule "EligibleIfManager" {
+    when
+        Employee.IsManager == true
+    then
+        Employee.IsEligible = true;
+}
+
+rule "EligibleIfSenior" {
+    when
+        Employee.IsSenior == true
+    then
+        Employee.IsEligible = true;
+}
+
+rule "EligibleIfDirector" {
+    when
+        Employee.IsDirector == true
+    then
+        Employee.IsEligible = true;
+}
+
+query "CheckEligibility" {
+    goal: Employee.IsEligible == true
+    // Engine tries all three rules automatically
+}
+```
+
+### Discount Example (VIP OR High Spender)
+
+```grl
+rule "DiscountForVIP" {
+    when
+        Customer.IsVIP == true
+    then
+        Customer.GetsDiscount = true;
+}
+
+rule "DiscountForHighSpender" {
+    when
+        Customer.TotalSpent > 10000
+    then
+        Customer.GetsDiscount = true;
+}
+
+query "CheckDiscount" {
+    goal: Customer.GetsDiscount == true
+    // Succeeds if EITHER rule proves the goal
+
+    on-success: {
+        Customer.DiscountRate = 0.15;
+        LogMessage("Discount applied");
+    }
+}
+```
+
+### Access Control (Employee OR Contractor with Badge)
+
+```grl
+rule "EmployeeAccess" {
+    when
+        Person.IsEmployee == true &&
+        Person.HasActiveBadge == true
+    then
+        Person.HasAccess = true;
+}
+
+rule "ContractorAccess" {
+    when
+        Person.IsContractor == true &&
+        Person.HasActiveBadge == true
+    then
+        Person.HasAccess = true;
+}
+
+query "CheckAccess" {
+    goal: Person.HasAccess == true
+    // Multiple paths: employee OR contractor (both need badge)
+}
+```
+
+### How Disjunction Works
+
+1. **Multiple Rules → Same Conclusion**: Engine tries each rule
+2. **Success on ANY Path**: Goal is provable if any rule succeeds
+3. **Result Merging**: Solutions from all successful branches are combined
+4. **Deduplication**: Duplicate solutions are automatically removed
+
+**Performance:**
+- Searches all branches in parallel (logically)
+- Memoization prevents redundant work
+- Early termination when max-solutions reached
+
+### Advanced OR Patterns
+
+```grl
+// Complex disjunction: Multiple qualification paths
+rule "QualifyByExperience" {
+    when
+        Candidate.YearsExperience > 10
+    then
+        Candidate.Qualified = true;
+}
+
+rule "QualifyByEducation" {
+    when
+        Candidate.HasMastersDegree == true &&
+        Candidate.YearsExperience > 5
+    then
+        Candidate.Qualified = true;
+}
+
+rule "QualifyByExpertise" {
+    when
+        Candidate.CertificationCount >= 5 &&
+        Candidate.YearsExperience > 3
+    then
+        Candidate.Qualified = true;
+}
+
+query "CheckQualification" {
+    goal: Candidate.Qualified == true
+    strategy: breadth-first  // Explore all paths
+    max-solutions: 10        // Find up to 10 ways to qualify
+
+    on-success: {
+        Application.Status = "Qualified";
+        LogMessage("Candidate qualified via: " + Solution.Path);
+    }
+}
+```
+
+### When to Use Disjunction
+
+Use OR patterns when:
+- Multiple conditions can satisfy a requirement
+- Alternative paths to a goal exist
+- Flexible business rules with exceptions
+- Fallback logic is needed
+
+**Example Use Cases:**
+- Employee eligibility (manager OR senior OR director)
+- Discount qualification (VIP OR high spender OR loyalty member)
+- Access control (employee OR contractor with badge)
+- Loan approval (premium tier OR standard tier)
+
 ## Troubleshooting
 
 ### Query Always Returns False

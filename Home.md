@@ -159,11 +159,12 @@ rule "RuleName" salience 100 no-loop {
 ✅ Memoization
 
 ### Advanced Features
-✅ Multi-field collections  
-✅ Expression evaluation  
-✅ Accumulate functions  
-✅ Backward chaining  
+✅ Multi-field collections
+✅ Expression evaluation
+✅ Accumulate functions
+✅ Backward chaining with Disjunction (OR)
 ✅ Truth maintenance system
+✅ Proof explanations with export
 
 ---
 
@@ -333,6 +334,6 @@ Ready to get started?
 
 ---
 
-**Last Updated:** November 26, 2025  
-**Version:** 1.0.4  
-**Status:** Production Ready ✅
+**Last Updated:** December 9, 2025
+**Version:** 1.10.0
+**Status:** Production Ready
