@@ -334,6 +334,6 @@ Ready to get started?
 
 ---
 
-**Last Updated:** December 9, 2025
-**Version:** 1.10.0
+**Last Updated:** December 10, 2025
+**Version:** 1.10.1
 **Status:** Production Ready

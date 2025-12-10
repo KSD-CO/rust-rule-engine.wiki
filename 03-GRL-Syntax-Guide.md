@@ -1070,9 +1070,13 @@ query "Risky" {
 ## Disjunction (OR Patterns)
 
 > **Feature:** `backward-chaining`
-> **Version:** 1.10.0+
+> **Version:** 1.10.0+ (Implicit OR), 1.10.1+ (Explicit OR syntax)
 
 Backward chaining supports **disjunction** - multiple alternative paths to prove a goal using OR logic.
+
+**Two ways to use OR:**
+1. **Implicit OR** - Multiple rules proving same conclusion (v1.10.0+)
+2. **Explicit OR** - `||` operator in query goals (v1.10.1+)
 
 ### Implicit OR through Multiple Rules
 
@@ -1210,6 +1214,51 @@ query "CheckQualification" {
     }
 }
 ```
+
+### Explicit OR Syntax (v1.10.1+)
+
+Use the `||` operator directly in query goals:
+
+```grl
+// Simple OR
+query "CheckEligibility" {
+    goal: Employee.IsManager == true || Employee.IsSenior == true
+    on-success: { LogMessage("Eligible!"); }
+}
+
+// Multiple OR branches
+query "CheckDiscount" {
+    goal: Customer.IsVIP == true ||
+          Customer.TotalSpent > 10000 ||
+          Customer.LoyaltyYears > 5
+}
+
+// Complex with parentheses
+query "CheckBonus" {
+    goal: (Employee.IsManager == true && Employee.Active == true) ||
+          (Employee.IsSenior == true && Employee.YearsExperience > 5)
+}
+
+// Nested parentheses
+query "ComplexCheck" {
+    goal: ((A == true && B == true) || C == true) && D == true
+}
+```
+
+**Features:**
+- `||` operator for explicit OR logic
+- Parentheses for grouping: `(A && B) || C`
+- Nested parentheses: `((A || B) && C) || D`
+- Operator precedence: AND (`&&`) before OR (`||`)
+- Balanced parenthesis validation
+- Error messages with position info
+
+**Comparison:**
+
+| Approach | Syntax | Use When |
+|----------|--------|----------|
+| **Implicit OR** | Multiple rules → same conclusion | Rules are independent, reusable |
+| **Explicit OR** | `goal: A \|\| B` in query | Complex conditions in one place |
 
 ### When to Use Disjunction
 
